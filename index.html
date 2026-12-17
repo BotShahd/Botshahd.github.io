@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوت شهد | حماية وإدارة مجموعات تليجرام (@O5O_Bot)</title>
+    <meta name="description" content="بوت شهد (@O5O_Bot) هو أرقى وأسرع بوت حماية وإدارة مجموعات تليجرام. يجمع بين الأمان المتكامل، السلاسة في الاستخدام، المحتوى الإسلامي المحمي، والألعاب التفاعلية.">
+    <meta name="keywords" content="بوت شهد, بوت حماية تليجرام, O5O_Bot, BotShahd, بوت ادارة كروبات, بوت اذكار تليجرام, حماية مجموعات تيليجرام">
+    <meta name="author" content="بوت شهد">
+    
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #4a76a8;
+            --accent-blue: #2b5876;
+            --light-blue-bg: #f4f8fc;
+            --border-blue: #6b9ac4;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #ffffff 0%, #f0f5fa 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            animation: pulseText 1.5s infinite ease-in-out;
+        }
+
+        .loader-bar-container {
+            width: 260px;
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .loader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #7da0ca, #2b5876);
+            border-radius: 10px;
+            animation: loadProgress 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulseText {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.85; }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 30px 10px 50px;
+        }
+
+        .bot-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(74, 118, 168, 0.2);
+            border: 4px solid var(--white);
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #2b5876 0%, #5c8bc0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .sub-title {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 35px;
+        }
+
+        .buttons-group {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-blue {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3b6998 0%, #5a8bc0 100%);
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 10px;
+            min-width: 210px;
+            box-shadow: 0 6px 18px rgba(59, 105, 152, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-blue:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59, 105, 152, 0.35);
+            background: linear-gradient(135deg, #2c527a 0%, #4a7bb0 100%);
+        }
+              .article-section {
+            background-color: var(--light-blue-bg);
+            padding: 35px 30px;
+            border-radius: 16px;
+            margin-bottom: 45px;
+            border-right: 5px solid var(--primary-blue);
+        }
+
+        .section-heading {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        .article-text {
+            font-size: 1.15rem;
+            color: #2d3748;
+            text-align: justify;
+        }
+
+        .features-box {
+            background-color: var(--white);
+            border: 2px solid var(--border-blue);
+            border-radius: 16px;
+            padding: 35px 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .features-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #000000;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .features-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            color: #000000;
+            font-weight: 700;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background-color: #fafcff;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-dot {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .feature-desc {
+            font-weight: 400;
+            color: #111827;
+            display: block;
+            margin-top: 4px;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #edf2f7;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .main-title { font-size: 2.6rem; }
+            .btn-blue { width: 100%; }
+            .article-section, .features-box { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-title">بوت شهد</div>
+        <div class="loader-bar-container">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <main class="container" id="mainContent">
+        
+        <header class="hero-section">
+            <img src="logo.png" alt="شعار بوت شهد" class="bot-logo" onerror="this.style.display='none'">
+            <h1 class="main-title">بوت شهد</h1>
+            <p class="sub-title">بوت شهد — الحماية المتكاملة والإدارة الذكية لمجموعات تليجرام</p>
+
+            <div class="buttons-group">
+                <a href="https://t.me" target="_blank" class="btn-blue">بوت شهد</a>
+                <a href="https://t.me" target="_blank" class="btn-blue">تحديثات بوت شهد</a>
+            </div>
+        </header>
+
+        <section class="article-section">
+            <h2 class="section-heading">من هو بوت شهد؟</h2>
+            <p class="article-text">
+                <strong>بوت شهد</strong> هو جيل جديد من بوتات حماية وإدارة مجموعات تليجرام، صُمم ليكون الرفيق الأمثل لأصحاب المجموعات والمشرفين الباحثين عن الأمان والبساطة في آنٍ واحد. على عكس البوتات التقليدية المعقدة التي تُربك الأعضاء بكثرة الرسائل والأوامر الثقيلة، يتميز بوت شهد بأسلوبه الهادئ، وسلاسته الفائقة، وتجاوبه السريع الذي يحافظ على حيوية الدردشة دون إزعاج. يجمع البوت بين الصرامة في صد المخربين والسبام، وبين الرقي في تقديم المحتوى الإسلامي الهادف والألعاب التفاعلية الممتعة، ليجعل من مجموعتك بيئة آمنة، منظمة، ومحببة لجميع الأعضاء.
+            </p>
+        </section>
+
+        <section class="features-box">
+            <h2 class="features-title">أبرز مميزات بوت شهد</h2>
+            <ul class="features-list">
+                <li class="feature-item">
+                    <span class="feature-dot">◆</span>
+                    <div>
+                        حماية شاملة ضد التخريب والسبام
+                        <span class="feature-desc">صد هجمات الحسابات الوهمية، منع اليوزربوت (جمثون وتليثون)، وحذف الروابط والتوجيهات المزعجة تلقائياً.</span>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-dot">◆</span>
+                    <div>
+                        محتوى إسلامي محمي ومبارك
+                        <span class="feature-desc">نشر الأذكار اليومية، الآيات القرآنية، والأحاديث النبوية مع حماية دائمة تمنع تعطيل هذا القسم ليبقى الخير مستمراً.</span>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-dot">◆</span>
+                    <div>
+                        نظام رتب وصلاحيات متكامل
+                        <span class="feature-desc">تقسيم إداري دقيق يبدأ من المالك الأساسي وصولاً للمشرفين والمميزين مع حماية كاملة من التفليش الإداري.</span>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-dot">◆</span>
+                    <div>
+                        ألعاب تفاعلية ونظام نقاط ممتع
+                        <span class="feature-desc">تشكيلة واسعة من الألعاب الثقافية والدينية، نظام البنك والتوب، والهمسات الخاصة لزيادة تفاعل الأعضاء.</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <footer>
+            جميع الحقوق محفوظة لـ <strong>بوت شهد</strong> (@O5O_Bot) — قناة التحديثات (@BotShahd)
+        </footer>
+
+    </main>
+
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const preloader = document.getElementById('preloader');
+                const mainContent = document.getElementById('mainContent');
+                
+                preloader.classList.add('hidden');
+                mainContent.classList.add('visible');
+            }, 2100);
+        });
+    </script>
+
+</body>
+</html>
