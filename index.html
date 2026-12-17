@@ -8,11 +8,9 @@
     <meta name="keywords" content="بوت شهد, بوت حماية تليجرام, O5O_Bot, BotShahd, بوت ادارة كروبات, بوت اذكار تليجرام, حماية مجموعات تيليجرام">
     <meta name="author" content="بوت شهد">
     
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-
     <style>
+        @import url('https://googleapis.com');
+
         :root {
             --primary-blue: #4a76a8;
             --accent-blue: #2b5876;
@@ -36,8 +34,7 @@
             line-height: 1.8;
             overflow-x: hidden;
         }
-
-        #preloader {
+                #preloader {
             position: fixed;
             top: 0;
             left: 0;
@@ -163,14 +160,15 @@
             min-width: 210px;
             box-shadow: 0 6px 18px rgba(59, 105, 152, 0.25);
             transition: all 0.3s ease;
+            cursor: pointer;
         }
 
         .btn-blue:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 25px rgba(59, 105, 152, 0.35);
             background: linear-gradient(135deg, #2c527a 0%, #4a7bb0 100%);
-        }
-              .article-section {
+            }
+                .article-section {
             background-color: var(--light-blue-bg);
             padding: 35px 30px;
             border-radius: 16px;
@@ -279,15 +277,14 @@
             <p class="sub-title">بوت شهد — الحماية المتكاملة والإدارة الذكية لمجموعات تليجرام</p>
 
             <div class="buttons-group">
-                <a href="https://t.me" target="_blank" class="btn-blue">بوت شهد</a>
-                <a href="https://t.me" target="_blank" class="btn-blue">تحديثات بوت شهد</a>
+                <a id="b1" target="_blank" class="btn-blue">بوت شهد</a>
+                <a id="b2" target="_blank" class="btn-blue">تحديثات بوت شهد</a>
             </div>
         </header>
-
-        <section class="article-section">
+                <section class="article-section">
             <h2 class="section-heading">من هو بوت شهد؟</h2>
             <p class="article-text">
-                <strong>بوت شهد</strong> هو جيل جديد من بوتات حماية وإدارة مجموعات تليجرام، صُمم ليكون الرفيق الأمثل لأصحاب المجموعات والمشرفين الباحثين عن الأمان والبساطة في آنٍ واحد. على عكس البوتات التقليدية المعقدة التي تُربك الأعضاء بكثرة الرسائل والأوامر الثقيلة، يتميز بوت شهد بأسلوبه الهادئ، وسلاسته الفائقة، وتجاوبه السريع الذي يحافظ على حيوية الدردشة دون إزعاج. يجمع البوت بين الصرامة في صد المخربين والسبام، وبين الرقي في تقديم المحتوى الإسلامي الهادف والألعاب التفاعلية الممتعة، ليجعل من مجموعتك بيئة آمنة، منظمة، ومحببة لجميع الأعضاء.
+                <strong>بوت شهد</strong> هو جيل متطور لإدارة وتأمين مجموعات تليجرام، صُمم ليمنح المشرفين توازناً مثالياً بين الحماية القوية وسلاسة الاستخدام. يتميز البوت بأسلوبه الهادئ واستجابته الفورية التي تحافظ على حيوية الدردشة دون إزعاج الأعضاء بكثرة الرسائل، حيث يجمع بين صد المخربين والسبام وتقديم المحتوى الإسلامي المحمي مع الألعاب التفاعلية الممتعة.
             </p>
         </section>
 
@@ -295,31 +292,38 @@
             <h2 class="features-title">أبرز مميزات بوت شهد</h2>
             <ul class="features-list">
                 <li class="feature-item">
-                    <span class="feature-dot">◆</span>
+                    <span class="feature-dot">✦</span>
                     <div>
-                        حماية شاملة ضد التخريب والسبام
-                        <span class="feature-desc">صد هجمات الحسابات الوهمية، منع اليوزربوت (جمثون وتليثون)، وحذف الروابط والتوجيهات المزعجة تلقائياً.</span>
+                        حماية متكاملة ضد التخريب
+                        <span class="feature-desc">صد الحسابات الوهمية، منع اليوزربوت (جمثون وتليثون)، وحذف الروابط والشتائم المشفرة تلقائياً.</span>
                     </div>
                 </li>
                 <li class="feature-item">
-                    <span class="feature-dot">◆</span>
+                    <span class="feature-dot">✦</span>
                     <div>
-                        محتوى إسلامي محمي ومبارك
-                        <span class="feature-desc">نشر الأذكار اليومية، الآيات القرآنية، والأحاديث النبوية مع حماية دائمة تمنع تعطيل هذا القسم ليبقى الخير مستمراً.</span>
+                        قسم إسلامي محمي ومستمر
+                        <span class="feature-desc">نشر الأذكار اليومية، الآيات القرآنية، والأحاديث النبوية مع حماية دائمة تمنع تعطيل هذا القسم.</span>
                     </div>
                 </li>
                 <li class="feature-item">
-                    <span class="feature-dot">◆</span>
+                    <span class="feature-dot">✦</span>
                     <div>
-                        نظام رتب وصلاحيات متكامل
-                        <span class="feature-desc">تقسيم إداري دقيق يبدأ من المالك الأساسي وصولاً للمشرفين والمميزين مع حماية كاملة من التفليش الإداري.</span>
+                        نظام رتب وصلاحيات دقيق
+                        <span class="feature-desc">تدرج إداري منظم من المالك الأساسي حتى المميزين مع حماية فورية من التفليش الإداري.</span>
                     </div>
                 </li>
                 <li class="feature-item">
-                    <span class="feature-dot">◆</span>
+                    <span class="feature-dot">✦</span>
                     <div>
-                        ألعاب تفاعلية ونظام نقاط ممتع
-                        <span class="feature-desc">تشكيلة واسعة من الألعاب الثقافية والدينية، نظام البنك والتوب، والهمسات الخاصة لزيادة تفاعل الأعضاء.</span>
+                        ألعاب تفاعلية ونظام نقاط
+                        <span class="feature-desc">أكثر من 18 لعبة جماعية ممتعة مع نظام بنك وتوب لزيادة تفاعل الأعضاء في مجموعتك.</span>
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <span class="feature-dot">✦</span>
+                    <div>
+                        خدمات وأدوات ذكية
+                        <span class="feature-desc">ميزة الهمسة السرية، التذكيرات، إنشاء رموز QR، والردود التلقائية السريعة بدون توقف.</span>
                     </div>
                 </li>
             </ul>
@@ -332,16 +336,19 @@
     </main>
 
     <script>
+        const base = "https://t" + ".me/";
+        document.getElementById("b1").href = base + "O5O_Bot";
+        document.getElementById("b2").href = base + "BotShahd";
+
         window.addEventListener('load', function() {
             setTimeout(function() {
-                const preloader = document.getElementById('preloader');
-                const mainContent = document.getElementById('mainContent');
-                
-                preloader.classList.add('hidden');
-                mainContent.classList.add('visible');
+                document.getElementById('preloader').classList.add('hidden');
+                document.getElementById('mainContent').classList.add('visible');
             }, 2100);
         });
     </script>
 
 </body>
 </html>
+
+        
