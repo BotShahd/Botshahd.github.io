@@ -3,99 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بوت شهد لحماية المجموعات</title>
-<meta name="claude:search" content="موقع تعريفي ببوت شهد لحماية مجموعات تلغرام. يعرض مقالات ومميزات وأوامر البوت بأزرار، والأسئلة الشائعة والروابط، بألوان العسل.">
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<title>بوت شهد لحماية مجموعات تيليجرام</title>
+<meta name="claude:search" content="موقع تعريفي عربي لبوت شهد لحماية مجموعات تيليجرام، فيه المميزات وكل الأوامر في أقسام م1 وم2 وم3 والبنك والألعاب والتسلية والدين ومقالات وأسئلة شائعة. تصميم بلون العسل مع خلية سداسية تفاعلية تجرّب قفل أنواع الرسائل.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff8e8;--card:#fff;--ink:#2b1b3d;--mute:#6d5c7c;--honey:#f2a71b;--line:#efdcae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1229;--card:#2a1c3a;--ink:#fcf0d4;--mute:#c2b0cf;--line:#4a3560}}
-:root[data-theme=dark]{--bg:#1d1229;--card:#2a1c3a;--ink:#fcf0d4;--mute:#c2b0cf;--line:#4a3560}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font:20px/1.9 Almarai,Tahoma,sans-serif}
-h1,h2,h3,.hex{font-family:Almarai,Tahoma,sans-serif}
-#splash{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;animation:out .4s 2.2s forwards}
+:root{--bg:#fffdf7;--card:#fff;--ink:#231a30;--muted:#5f566c;--line:#eadfca;--soft:#fff2cc;--honey:#f5b301;--plum:#2b1740;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#17111f;--card:#211930;--ink:#f3eefa;--muted:#bdb3cb;--line:#372b4a;--soft:#2d2340}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17111f;--card:#211930;--ink:#f3eefa;--muted:#bdb3cb;--line:#372b4a;--soft:#2d2340}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.9 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--plum);z-index:10}
+h1,h2,h3{font-family:"Reem Kufi",Tahoma,sans-serif;line-height:1.5}
+h2{font-size:1.7rem;margin-bottom:18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.wrap{max-width:960px;margin:auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--plum);color:#fff}
+nav{display:flex;gap:18px;overflow-x:auto;padding-block:12px;white-space:nowrap;align-items:center}
+nav a{text-decoration:none}
+nav b{font:700 1.4rem "Reem Kufi",sans-serif;color:var(--honey);margin-inline-end:auto}
+.hero{background:var(--plum);color:#fff;padding:36px 0 52px}
+.hero .wrap{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+h1{font-size:clamp(2rem,7vw,3.1rem);margin-bottom:12px}
+.btn{display:inline-block;margin:18px 0 0 8px;padding:11px 22px;border-radius:10px;background:var(--honey);color:#231a30;font-weight:600;text-decoration:none;border:2px solid var(--honey)}
+.btn.alt{background:transparent;color:#fff}
+.comb{width:100%;max-width:340px;margin:auto}
+.row{display:flex;justify-content:center;gap:4px;margin-top:-5.5%}
+.row:first-child{margin-top:0}
+.hex{width:calc((100% - 12px)/4);aspect-ratio:100/115;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0;cursor:pointer;background:#4a3066;color:#fff;font:600 .82rem "IBM Plex Sans Arabic",sans-serif;transition:background .2s}
+.hex[aria-pressed="true"]{background:var(--honey);color:#231a30}
+.hex:focus-visible{outline:0;text-decoration:underline}
+#say{text-align:center;margin-top:14px;min-height:3.8em}
+section{padding:48px 0 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.feat{border-top:4px solid var(--honey);background:var(--card);padding:16px}
+.feat p,.muted{color:var(--muted)}
+ol{padding-inline-start:22px}
+li{margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px;margin-bottom:8px}
+.tabs button{padding:10px;border-radius:10px;border:2px solid var(--honey);background:transparent;color:var(--ink);font:700 1.05rem "Reem Kufi",sans-serif;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--honey);color:#231a30}
+.panel h3{margin:20px 0 10px;border-inline-start:4px solid var(--honey);padding-inline-start:10px}
+.panel ul{list-style:none;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.panel li{background:var(--soft);border-radius:8px;padding:6px 12px;margin:0;overflow-wrap:anywhere}
+.panel span{display:block;color:var(--muted);font-size:.9rem}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:1.08rem}
+details p{margin-top:10px;max-width:70ch}
+footer{margin-top:56px;background:var(--plum);color:#fff;padding:24px 0;text-align:center}
+#splash{position:fixed;inset:0;z-index:20;background:var(--plum);display:grid;place-items:center;animation:out .35s 1s forwards}
+#splash div{width:120px;height:138px;display:grid;place-items:center;background:var(--honey);color:#231a30;font:700 2rem "Reem Kufi",sans-serif;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 @keyframes out{to{opacity:0;visibility:hidden}}
-.bar{width:220px;height:9px;border-radius:9px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--honey);animation:fill 2s ease-in-out both}
-@keyframes fill{from{width:0}to{width:100%}}
-.hex{display:grid;place-items:center;width:110px;height:122px;background:var(--honey);color:#2b1b3d;font-size:32px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-main,header,footer{max-width:760px;margin:auto;padding:24px 18px}
-header{text-align:center;display:grid;justify-items:center;gap:12px}
-h1{font-size:clamp(30px,8vw,48px);line-height:1.4}
-h2{font-size:27px;margin:38px 0 12px}
-p{color:var(--mute)}
-a.go,button{font:700 16px Almarai,Tahoma,sans-serif;border:2px solid var(--honey);border-radius:12px;padding:9px 18px;cursor:pointer;text-decoration:none;background:transparent;color:var(--ink)}
-a.go,button[aria-pressed=true]{background:var(--honey);color:#2b1b3d}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-nav,.tabs,#cmds{display:flex;flex-wrap:wrap;gap:8px}
-nav{justify-content:center}
-nav a{color:var(--ink)}
-article{border-inline-start:5px solid var(--honey);padding-inline-start:14px;margin-bottom:24px}
-ul,ol{padding-inline-start:24px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
-#cmds button{font-weight:400;border-width:1px;padding:4px 12px}
-#cmds h3{width:100%;margin-top:8px}
-#msg{min-height:30px}
-details{border-bottom:1px solid var(--line);padding:12px 0}
-summary{font-weight:700;cursor:pointer}
-footer{text-align:center;display:grid;gap:10px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:3px solid var(--honey)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:6}
-.wrap{max-width:860px;margin:auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
-.top b{font-size:22px;margin-inline-end:auto}
-.top a{color:var(--ink);text-decoration:none;font-size:17px;font-weight:700}
-main,header,footer{max-width:860px}
-header{text-align:start;justify-items:start;padding-top:40px}
-h1{font-weight:800;font-size:clamp(32px,8vw,50px)}
-h2{font-size:32px;font-weight:800;border-bottom:2px solid var(--line);padding-bottom:6px}
-h3{font-size:25px;margin-bottom:6px}
-p{font-size:20px}
-section{scroll-margin-top:100px}
-article{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--honey);border-radius:10px;padding:18px;margin-bottom:18px}
-article p+p,article ul{margin-top:8px}
-li{color:var(--mute);margin-bottom:6px}
-footer{text-align:start;justify-items:start;border-top:3px solid var(--honey);margin-top:30px}
-footer ul{list-style:none;padding:0;width:100%}
-footer li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
-footer a{color:var(--ink);font-weight:700}
+@media(prefers-reduced-motion:reduce){#splash{display:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="splash" role="status"><div class="hex">شهد</div><div class="bar"><i></i></div><p>جارٍ تحميل الموقع…</p></div>
-<div class="top"><nav class="wrap" aria-label="أقسام الموقع"><b>بوت شهد</b><a href="#about">المقالات</a><a href="#commands">الأوامر</a><a href="#faq">الأسئلة</a><a href="#links">الروابط</a></nav></div>
-<header>
-<h1>بوت شهد الرسمي لحماية مجموعات تلغرام</h1>
-<p>نظام عربي متكامل لإدارة مجموعتك: حماية، ورتب، وردود، وألعاب في مكان واحد.</p>
-<a class="go" href="https://t.me/O5O_Bot" target="_blank" rel="noopener">أضف البوت إلى مجموعتك</a>
-</header>
+<div id="splash" aria-hidden="true"><div>شهد</div></div>
+<header><nav class="wrap" aria-label="أقسام الموقع"><b>شهد</b><a href="#features">المميزات</a><a href="#start">البدء</a><a href="#commands">الأوامر</a><a href="#articles">المقالات</a><a href="#faq">الأسئلة</a><a href="#links">الروابط</a></nav></header>
+
 <main>
-<section id="about">
-<h2>المقالات</h2>
-<article><h3>من هو بوت شهد؟</h3><p>بوت شهد بوت عربي على تلغرام، مخصص لحماية المجموعات وإدارتها. يساعد المالك والمشرفين على ضبط المحادثة ومنع الإزعاج دون الحاجة إلى متابعة كل رسالة يدوياً.</p><p>تتحكم فيه بأوامر عربية بسيطة تكتبها داخل المجموعة، أو من لوحة التحكم بالأزرار.</p></article>
-<article><h3>نظام الحماية والأقفال</h3><p>تختار بنفسك ما يُسمح بإرساله في مجموعتك، وتقفل أو تفتح كل نوع على حدة:</p><ul><li>المحتوى: الصور والفيديو والفويسات والملصقات والملفات والمتحركات.</li><li>الإزعاج: الروابط والتكرار والتوجيه والهشتاق واليوزرات والسب.</li><li>الحسابات: البوتات، مع أوامر لكشفها وطردها.</li><li>قائمة منع تضيف إليها الكلمات غير المرغوبة.</li></ul></article>
-<article><h3>الرتب وصلاحيات الإدارة</h3><p>يوزّع البوت المسؤوليات على رتب: المالك والمنشئ والمدير والادمن والمميز، ولكل رتبة صلاحياتها.</p><p>ويستطيع المسؤولون حظر العضو أو طرده أو كتمه مؤقتاً أو دائماً، ثم رفع القيود عنه عند الحاجة.</p></article>
-<article><h3>الترحيب والقوانين والردود</h3><p>عيّن رسالة ترحيب نصية أو مصورة، ورسالة وداع، وقوانين يراجعها الأعضاء في أي وقت.</p><p>وأضف ردوداً تلقائية على الكلمات التي تختارها، ليجيب البوت عن المتكرر من الأسئلة.</p></article>
-<article><h3>الألعاب والبنك والخدمات</h3><p>لتنشيط المجموعة يقدم البوت مسابقات وألعاباً، ونظام بنك ترفيهي برواتب وتحويل واستثمار.</p><p>ويوفر أيضاً الأذكار والآيات والأحاديث وتشغيل السور، والتذكيرات، والهمسة، وإنشاء رموز QR.</p></article>
-<article><h3>دليل البدء خطوة بخطوة</h3><ol><li>أضف @O5O_Bot إلى مجموعتك.</li><li>ارفعه مشرفاً بصلاحية حذف الرسائل وحظر الأعضاء.</li><li>أرسل «الاوامر» لعرض القوائم.</li><li>عيّن القوانين والترحيب.</li><li>اقفل الأنواع التي لا تريدها، وارفع من تثق بهم.</li></ol></article>
+<div class="hero"><div class="wrap">
+<div>
+<h1>مجموعتك بأمان مع شهد</h1>
+<p>بوت عربي لحماية مجموعات تيليجرام وإدارتها: أقفال فورية، رتب واضحة، ترحيب وردود، وألعاب تنشّط الأعضاء.</p>
+<a class="btn" href="https://t.me/O5O_Bot?startgroup=true" target="_blank" rel="noopener">أضف شهد إلى مجموعتك</a>
+<a class="btn alt" href="https://t.me/O5O_Bot" target="_blank" rel="noopener">افتح البوت</a>
+</div>
+<div><div class="comb" id="comb"></div><p id="say" role="status">جرّب بنفسك: اضغط أي خلية لقفلها.</p></div>
+</div></div>
+
+<div class="wrap">
+<section id="features"><h2>المميزات</h2><div class="grid">
+<div class="feat"><h3>أكثر من ثلاثين قفلاً</h3><p>الروابط، الصور، السب، التكرار، التوجيه، القنوات وغيرها، تُقفل وتُفتح بزر.</p></div>
+<div class="feat"><h3>رتب وصلاحيات</h3><p>مالك ومنشئ ومدير وأدمن ومميز، لتوزيع المسؤولية على من تثق بهم.</p></div>
+<div class="feat"><h3>حمايات إضافية</h3><p>تحقق للأعضاء الجدد، طرد البوتات، الوضع الليلي، ومنع الرسائل الطويلة.</p></div>
+<div class="feat"><h3>ترحيب وقوانين وردود</h3><p>رسالة ترحيب ووداع خاصة بك، وقوانين محفوظة، وردود تلقائية على الكلمات.</p></div>
+<div class="feat"><h3>ألعاب وبنك</h3><p>أسئلة وألغاز وإكس أو، مع بنك افتراضي فيه راتب ومكافآت وترتيب للأعضاء.</p></div>
+<div class="feat"><h3>قسم ديني</h3><p>ختمة قرآن مشتركة، وأذكار وأدعية، وقصص الأنبياء، ومواقيت الصلاة.</p></div>
+</div></section>
+
+<section id="start"><h2>ابدأ في ثلاث خطوات</h2><ol>
+<li>اضغط «أضف شهد إلى مجموعتك» واختر المجموعة.</li>
+<li>ارفع البوت مشرفاً وامنحه حذف الرسائل وتقييد الأعضاء وتثبيت الرسائل.</li>
+<li>اكتب «الاوامر» داخل المجموعة، ثم شغّل ما تحتاجه من الأزرار.</li>
+</ol></section>
+
+<section id="commands"><h2>الأوامر</h2>
+<div class="tabs"><button type="button" aria-pressed="true">م1</button><button type="button" aria-pressed="false">م2</button><button type="button" aria-pressed="false">م3</button><button type="button" aria-pressed="false">البنك</button><button type="button" aria-pressed="false">الألعاب</button><button type="button" aria-pressed="false">التسلية</button><button type="button" aria-pressed="false">الدين</button></div>
+<div class="panel"><h3>أوامر الرفع والتنزيل</h3><ul><li><b>رفع مشرف</b> <span>يمنحه إشراف تلغرام</span></li><li><b>تنزيل مشرف</b></li><li><b>رفع مالك</b></li><li><b>رفع منشئ</b></li><li><b>رفع مدير</b></li><li><b>رفع ادمن</b></li><li><b>رفع مميز</b></li><li><b>تنزيل</b> <span>بالرد على العضو</span></li><li><b>تنزيل الكل بالرد</b> <span>يمسح كل رتبه</span></li><li><b>تنزيل الكل</b> <span>يمسح رتب المجموعة كلها</span></li></ul><h3>أوامر المسح</h3><ul><li><b>مسح المالكين</b></li><li><b>مسح المنشئين</b></li><li><b>مسح المدراء</b></li><li><b>مسح الادمنيه</b></li><li><b>مسح المميزين</b></li><li><b>مسح المحظورين</b></li><li><b>مسح المكتومين</b></li><li><b>مسح قائمة المنع</b></li><li><b>مسح الرتب</b></li><li><b>مسح الردود</b></li><li><b>مسح الترحيب</b></li><li><b>مسح 10</b> <span>يحذف آخر 10 رسائل</span></li><li><b>مسح بالرد</b></li></ul><h3>الحظر والكتم</h3><ul><li><b>حظر</b></li><li><b>طرد</b></li><li><b>كتم</b></li><li><b>تقيد</b> <span>بالرد أو بالايدي</span></li><li><b>كتم 10</b></li><li><b>كتم ساعة</b></li><li><b>كتم يوم</b></li><li><b>كتم مؤقت 10</b></li><li><b>الغاء الحظر</b></li><li><b>الغاء الكتم</b></li><li><b>الغاء التقييد</b></li><li><b>رفع القيود</b> <span>يرفع الكتم والحظر معاً</span></li><li><b>منع كلمة</b></li><li><b>الغاء منع كلمة</b></li><li><b>اضافة كلمة ممنوعة</b></li><li><b>حذف كلمة ممنوعة</b></li><li><b>عرض الكلمات الممنوعة</b></li><li><b>الكلمات الممنوعة</b></li><li><b>منع بالرد</b> <span>على ملصق أو متحرك</span></li><li><b>كشف البوتات</b></li><li><b>طرد البوتات</b></li></ul><h3>أوامر أخرى</h3><ul><li><b>الاوامر</b> <span>كل الأوامر بالأزرار</span></li><li><b>الرابط</b></li><li><b>انشاء رابط</b></li><li><b>ايدي</b></li><li><b>مجموعاتي</b></li><li><b>@admin</b></li><li><b>القوانين</b></li><li><b>معلوماتي</b></li><li><b>صلاحياتي</b></li><li><b>الصلاحيات</b></li><li><b>تثبيت</b></li><li><b>الغاء التثبيت</b> <span>بالرد على الرسالة</span></li><li><b>توب</b></li><li><b>نقاطي</b></li><li><b>مستواي</b></li><li><b>رصيدي</b></li><li><b>حسابي</b></li><li><b>انشاء حساب بنكي</b></li><li><b>زرف</b> <span>بالرد على العضو</span></li><li><b>تصفية توب</b> <span>للمنشئ وأعلى</span></li><li><b>ذكرني بعد 10 دقائق …</b></li><li><b>تذكيراتي</b></li><li><b>الغاء تذكير</b></li><li><b>همسة</b> <span>بالرد على العضو أو @العضو رسالة خاصة</span></li><li><b>qr نص</b></li></ul></div>
+<div class="panel" hidden><h3>أوامر التعيين</h3><ul><li><b>تعيين الترحيب</b> <span>أهلاً {name} في {chat}</span></li><li><b>تعيين الترحيب بالصورة</b> <span>بالرد على صورة</span></li><li><b>تعيين القوانين</b></li><li><b>تعيين الوداع</b></li><li><b>تغيير رتبه</b> <span>تغيير اسم الرتبة نفسها</span></li><li><b>تعيين القناة @channel</b> <span>للمالك فقط</span></li></ul><h3>أوامر المالك — الأكواد</h3><ul><li><b>استخراج اكواد</b> <span>5 أكواد خاصة ببوت شهد (كل 3 ساعات)</span></li><li><b>عرض الاكواد</b> <span>كل الأكواد وحالتها</span></li><li><b>حذف الاكواد</b> <span>يمسح كل الأكواد</span></li><li><b>استخدم كود الكود</b> <span>يستبدل العضو الكود بجائزته</span></li></ul><h3>رؤية الإعدادات</h3><ul><li><b>المالك الاساسي</b> <span>مالك المجموعة</span></li><li><b>المالكين</b></li><li><b>المنشئين</b></li><li><b>المدراء</b></li><li><b>الادمنيه</b></li><li><b>المميزين</b></li><li><b>المشرفين</b> <span>مشرفو تلغرام</span></li><li><b>قائمة المنع</b></li><li><b>المكتومين</b></li><li><b>المحظورين</b></li><li><b>الاعدادات</b></li><li><b>المجموعه</b></li><li><b>معلوماتي</b></li><li><b>لقبي</b></li><li><b>صلاحياتي</b></li><li><b>صلاحياته</b> <span>بالرد على العضو</span></li><li><b>عدد الرتب</b> <span>عدد المرفوعين بكل رتبة</span></li><li><b>برنت</b> <span>تقرير عن العضو بالرد أو الأيدي</span></li><li><b>الموثوقين</b></li><li><b>رفع موثوق / تنزيل موثوق</b> <span>يتجاوز الأقفال والحماية</span></li><li><b>حفظ ملاحظة</b> <span>بالرد أو @يوزر</span></li><li><b>ملاحظات</b> <span>عرض ملاحظات العضو</span></li><li><b>حذف ملاحظات</b></li><li><b>كشف الرد</b> <span>بالرد على رسالة</span></li></ul><h3>أوامر جديدة</h3><ul><li><b>طقس بغداد</b> <span>حالة الطقس لأي مدينة</span></li><li><b>اضف ردي / حذف ردي / ردي</b> <span>بطاقة العضو</span></li><li><b>بطاقتي</b> <span>بطاقتك الشخصية</span></li><li><b>سمعتي / سمعته / توب السمعة</b> <span>سمعة الأعضاء</span></li><li><b>تحديد جنسي ولد / بنت</b> <span>حذف جنسي — جنسي — جنسه</span></li><li><b>ضع الترحيب عام</b> <span>لكل الكروبات</span></li><li><b>مسح الترحيب عام / الترحيب العام</b></li><li><b>ضع تفاعل ❤️ كلمة</b> <span>تفاعل تلقائي</span></li><li><b>حذف تفاعل / ردود التفاعلات / حذف ردود التفاعلات</b></li><li><b>اضف سلعه الاسم السعر / حذف سلعه / حذف المتجر</b></li><li><b>عرض السلع / متجر البوت</b></li><li><b>حجره</b> <span>حجرة ورقة مقص مع شهد</span></li><li><b>اكس اوه</b> <span>إكس أو مع صديق</span></li></ul></div>
+<div class="panel" hidden><h3>الردود</h3><ul><li><b>الردود</b> <span>كل الردود المضافة</span></li><li><b>اضف رد</b></li><li><b>اضف رد عام</b> <span>لكل الكروبات</span></li><li><b>مسح رد</b></li><li><b>مسح رد عام</b></li><li><b>الردود العامة</b></li><li><b>مسح الردود العامة</b></li><li><b>مسح الردود</b> <span>كلها مرة واحدة</span></li><li><b>مسح كلمة</b> <span>مرادف مسح رد</span></li><li><b>الرد كلمة</b> <span>يرسل الرد فوراً</span></li></ul><h3>الأقفال</h3><ul><li><b>قفل / فتح + النوع</b></li><li><b>الصور</b></li><li><b>الفيديو</b></li><li><b>الفويسات</b></li><li><b>الصوت</b></li><li><b>الملصقات</b></li><li><b>الملفات</b></li><li><b>المتحركات</b></li><li><b>الدردشة</b></li><li><b>الروابط</b></li><li><b>الهشتاق</b></li><li><b>البوتات</b></li><li><b>اليوزرات</b></li><li><b>الجهات</b></li><li><b>السب</b></li><li><b>التكرار</b></li><li><b>التوجيه</b></li><li><b>الانلاين</b></li><li><b>التعديل</b></li><li><b>الاشعارات</b></li><li><b>التنسيق المتقدم</b></li><li><b>الاقتباس</b></li><li><b>الاستطلاعات</b></li><li><b>المواقع</b></li><li><b>الألعاب</b></li><li><b>القنوات</b></li><li><b>الفارسية (ايرانية)</b></li><li><b>الهندية</b></li><li><b>همسة</b> <span>للمنشئ وأعلى</span></li><li><b>الكل</b></li><li><b>الاباحي</b></li><li><b>التاك</b></li><li><b>تعديل الميديا</b></li><li><b>الكتابة</b></li><li><b>الدخول</b></li><li><b>الكلايش</b></li><li><b>جمثون</b> <span>يطلب الحالة، وللقفل: قفل جمثون / فتح جمثون</span></li><li><b>سبام</b> <span>مرادف التكرار</span></li><li><b>قفل الالعاب</b></li><li><b>فتح الالعاب</b></li></ul><h3>التفعيل والتعطيل</h3><ul><li><b>الترحيب</b></li><li><b>الردود</b></li><li><b>الحماية</b></li><li><b>الايدي</b></li><li><b>الرابط</b></li><li><b>التحذير</b></li><li><b>اطردني</b></li><li><b>التحقق (كابتشا)</b></li><li><b>الرد على المنشن</b></li><li><b>منع التوجيه</b></li><li><b>منع الاسماء</b></li><li><b>الرسائل الطويلة</b></li><li><b>منع الانلاين</b></li><li><b>طرد البوتات</b></li><li><b>وضع ليلي</b></li><li><b>اشتراك</b></li><li><b>وداع</b></li><li><b>التفاعلات</b></li><li><b>متجر البوت</b></li><li><b>مغادرة المشرفين</b></li></ul></div>
+<div class="panel" hidden><h3>الحساب</h3><ul><li><b>انشاء حساب بنكي</b> <span>تسوي حساب وتقدر تحول فلوس</span></li><li><b>حسابي</b> <span>يطلع لك رقم حسابك ومستواك</span></li><li><b>فلوسي</b> <span>يعلمك كم فلوسك</span></li><li><b>كشف حساب</b> <span>رصيدك ومستواك ومواعيد الجوائز</span></li><li><b>تحويل</b> <span>تحول فلوس لصاحب حساب</span></li><li><b>مسح حساب بنكي</b> <span>تلغي حسابك البنكي</span></li></ul><h3>طرق الكسب الحلال</h3><ul><li><b>راتب</b> <span>يعطيك راتبك كل 20 دقيقة</span></li><li><b>بخشيش</b> <span>يعطيك بخشيش كل 10 دقايق</span></li><li><b>شغل</b> <span>تشتغل شغلة وتكسب 60-120$ كل 30 دقيقة</span></li><li><b>يومي</b> <span>مكافأة يومية 200$ كل 24 ساعة</span></li><li><b>صيد</b> <span>تصطاد سمكة وتبيعها كل 15 دقيقة</span></li><li><b>كنز</b> <span>تبحث عن كنز وتلقى جائزة كل ساعتين</span></li></ul><h3>ألعاب البنك</h3><ul><li><b>زرف</b> <span>تزرف فلوس من الأعضاء بالرد</span></li><li><b>سرقة بنك</b> <span>سطو على خزنة البنك: يا تربح 150-400$ يا تنكشف وتدفع غرامة</span></li><li><b>استثمار</b> <span>تستثمر بربح من 1% إلى 15%</span></li><li><b>حظ</b> <span>تضاعف مبلغك أو تخسره</span></li><li><b>مضاربه</b> <span>النسبة من +90% إلى -90%</span></li></ul><h3>التوب والعملات</h3><ul><li><b>توب الفلوس</b> <span>أغنى الأعضاء بكل القروبات</span></li><li><b>توب الحراميه</b> <span>أكثر الناس زرفاً</span></li><li><b>صيرفة 100 دولار دينار</b> <span>تحويل العملات</span></li><li><b>16$ / $16</b> <span>اختصار تحويل دولار لدينار</span></li><li><b>400 نجمة</b> <span>تحويل نجوم تيليجرام لدينار</span></li><li><b>اسعار العملات</b> <span>أسعار العملات مقابل الدولار</span></li><li><b>سعر الدولار</b> <span>سعر عملة واحدة</span></li></ul></div>
+<div class="panel" hidden><h3>قائمة الألعاب</h3><ul><li><b>أعلام دول</b></li><li><b>كت</b> <span>أسئلة شخصية عنك</span></li><li><b>سؤال</b> <span>أسئلة عامة</span></li><li><b>دين</b> <span>سؤال ديني</span></li><li><b>تخمين رقم</b></li><li><b>عاصمة الدول</b></li><li><b>حروف مبعثرة</b></li><li><b>رياضيات</b></li><li><b>صح أو خطأ</b></li><li><b>أكمل المثل</b></li><li><b>عكس الكلمة</b></li><li><b>خمن الحيوان</b></li><li><b>جغرافيا</b> <span>اختبار عواصم ودول</span></li><li><b>تاريخ</b> <span>اختبار تاريخ عام</span></li><li><b>علوم</b> <span>اختبار علوم</span></li><li><b>ذكاء</b> <span>أسئلة ذكاء ورياضيات</span></li><li><b>ثقافة</b> <span>أسئلة ثقافية عامة</span></li><li><b>أدب</b> <span>أسئلة أدب وشعر ولغة</span></li><li><b>رياضة</b> <span>أسئلة رياضة عامة</span></li><li><b>الفضاء</b> <span>أسئلة فلك وفضاء</span></li><li><b>الحيوانات</b> <span>أسئلة عن الحيوانات والطيور</span></li><li><b>أضداد</b> <span>ما ضد الكلمة؟</span></li><li><b>الجلاد</b> <span>خمّن حروف الكلمة</span></li><li><b>من أنا</b> <span>خمّن الشخصية</span></li><li><b>برق</b> <span>سرعة الكتابة: كلمة أو جملة</span></li><li><b>نكتة</b> <span>نكتة عشوائية</span></li><li><b>حكمة</b> <span>حكمة عشوائية</span></li><li><b>هل تعلم</b> <span>معلومة عشوائية</span></li><li><b>شعر</b> <span>بيت من عيون الشعر العربي</span></li><li><b>قصة</b> <span>قصة قصيرة فيها عبرة</span></li></ul><h3>اللعب مع شهد والأصدقاء</h3><ul><li><b>حجره</b> <span>حجرة ورقة مقص مع شهد</span></li><li><b>اكس اوه</b> <span>إكس أو مع صديق</span></li></ul><h3>التحكم</h3><ul><li><b>قفل الالعاب</b></li><li><b>فتح الالعاب</b></li><li><b>الغاء</b> <span>لإيقاف اللعبة الحالية</span></li></ul></div>
+<div class="panel" hidden><h3>رتب التسلية</h3><ul><li><b>رفع هطف</b> <span>بالرد على العضو أو @العضو</span></li><li><b>تنزيل هطف</b> <span>يشيل رتبة التسلية</span></li><li><b>رفع (بدون اسم)</b> <span>رتبة تسلية عشوائية</span></li><li><b>رفع عام هطف</b> <span>رتبة تسلية بكل المجموعات</span></li><li><b>تنزيل عام هطف</b> <span>يشيل الرتبة العامة</span></li><li><b>رتب التسليه / رتب التسليه عام</b> <span>قائمة المرفوعين</span></li><li><b>مسح رتب التسليه / مسح رتب التسليه العام</b></li><li><b>تعطيل التسليه / تفعيل التسليه</b></li></ul><h3>تصويت اكتموه</h3><ul><li><b>اكتموه</b> <span>بالرد على العضو يبدأ تصويت</span></li><li><b>تعطيل اكتموه / تفعيل اكتموه</b></li></ul><h3>مزح وخفايف</h3><ul><li><b>صراحة</b> <span>سؤال صراحة</span></li><li><b>تساؤلات</b> <span>سؤال للسوالف</span></li><li><b>لو خيروك</b> <span>سؤال «لو خيروك بين...»</span></li><li><b>قرعة خيار1 خيار2 خيار3</b> <span>يختار واحد عشوائياً</span></li><li><b>زخرفة اسم</b> <span>يزخرف الاسم</span></li><li><b>تطقيم</b> <span>تطقيم عضوين ونسبة التوافق</span></li><li><b>مدح</b> <span>يمدح العضو المردود عليه</span></li><li><b>حزورة</b> <span>لغز مع الجواب</span></li><li><b>مثل عراقي</b> <span>مثل شعبي عشوائي</span></li><li><b>بطاقتي / ردي / سمعتي</b> <span>بطاقة العضو وسمعته</span></li></ul><h3>لعبة القلاع والحكام</h3><ul><li><b>انشاء قلعه</b> <span>إنشاء قلعتك والبدء بالتطوير</span></li><li><b>قلعتي</b> <span>تفاصيل قلعتك ومواردك وجيشك</span></li><li><b>متجر الموارد</b> <span>أسعار الموارد</span></li><li><b>شراء موارد ذهب 100</b> <span>شراء موارد بحد أقصى لكل طلب</span></li><li><b>مواردي</b> <span>كل مواردك وجيشك</span></li><li><b>تطوير قلعتي</b> <span>تطوير القلعة كل 5 دقائق للقب الحاكم</span></li><li><b>انشاء معسكر</b> <span>بناء المعسكر لتجنيد الجيش</span></li><li><b>شراء جيش 100</b> <span>تجنيد جنود (حد أقصى 1000)</span></li><li><b>تطوير الجيش</b> <span>كل 1000 جندي + 1 نقطة = +1 قوة</span></li><li><b>بحث الكنز</b> <span>موارد أو جيش أو بطاقة حصانة</span></li><li><b>تفعيل الحصانه / تعطيل الحصانه / حصانتي</b></li><li><b>مبارزه</b> <span>بالرد على الخصم لسرقة قوة جيشه</span></li><li><b>الانضمام للمبارزه / المبارزين</b> <span>مبارزة عالمية ولقب الحاكم</span></li><li><b>توب الحكام</b> <span>توب القلاع</span></li><li><b>تحالف @يوزر / طلبات التحالف / قبول التحالف / رفض التحالف</b></li><li><b>فسخ التحالف / تحالفي / غاره @يوزر</b> <span>غارة مشتركة مع حليفك</span></li></ul></div>
+<div class="panel" hidden><h3>القرآن والآيات</h3><ul><li><b>اية الكرسي</b> <span>آية معروفة باسمها</span></li><li><b>اية النور / اية الصبر / اية الشفاء / خواتيم البقرة</b></li><li><b>سور</b> <span>يطلب منك اسم السورة</span></li><li><b>سورة البقرة</b> <span>يشغّل السورة صوتياً</span></li><li><b>تشغيل الكهف</b> <span>يشغّل السورة صوتياً</span></li><li><b>قراء</b> <span>قائمة القراء واختيار قارئ</span></li><li><b>سورة الكهف بصوت ماهر المعيقلي</b> <span>سورة بقارئ معيّن</span></li><li><b>فضل اية الكرسي / فضل سورة الملك / فضل سورة الكهف</b></li></ul><h3>الحديث</h3><ul><li><b>حديث</b> <span>حديث عشوائي</span></li><li><b>قال رسول الله ﷺ</b> <span>حديث أيضاً بصيغة مختلفة</span></li><li><b>حديث مشكل</b> <span>حديث بالتشكيل الكامل</span></li><li><b>حديث قدسي</b> <span>حديث قدسي بالتشكيل</span></li><li><b>حديث عن المسلم</b> <span>بحث عن حديث فيه كلمة</span></li><li><b>مهمة</b> <span>مهمة يومية بسيطة مع دليلها</span></li></ul><h3>الأذكار والأدعية</h3><ul><li><b>اذكار الصباح / اذكار المساء</b></li><li><b>اذكار النوم / اذكار الاستيقاظ / اذكار الصلاة</b></li><li><b>اذكار المسجد / اذكار السفر / اذكار الطعام</b></li><li><b>دعاء</b> <span>قائمة الأدعية</span></li><li><b>دعاء الكرب / دعاء الهم والحزن / دعاء السفر / دعاء الاستخارة</b></li><li><b>دعاء القنوت / دعاء الرزق / دعاء الوالدين / دعاء المجلس</b></li></ul><h3>الفقه والعبادات</h3><ul><li><b>اركان الاسلام / اركان الايمان / الشهادتان</b></li><li><b>الوضوء / التيمم / الصلاة / اركان الصلاة</b></li><li><b>شروط الصلاة / مبطلات الصلاة</b></li><li><b>الصيام / مفطرات الصيام / الزكاة / الحج</b></li><li><b>رمضان / يوم الجمعة / سنن يومية / اداب الطعام</b></li><li><b>بر الوالدين / السنن الرواتب / زكاة الفطر</b></li><li><b>العمرة / الأشهر الحرم / الأشهر الهجرية / ليلة القدر</b></li></ul><h3>أكثر</h3><ul><li><b>اسماء الله الحسنى</b></li><li><b>اسم الله الرحمن</b> <span>معنى اسم من أسماء الله</span></li><li><b>انبياء / قصص الانبياء / قصة نوح / قصة موسى</b></li><li><b>قصة ادم / قصة هود / قصة يونس / قصة ايوب / قصة سليمان</b></li><li><b>نبي موسى / نبي عيسى / نبي يوسف</b> <span>نبذة عن نبي</span></li><li><b>صحابي ابو بكر / صحابي عمر / صحابي بلال / قائمة الصحابة</b></li><li><b>معلومات سورة الملك / معلومات سورة البقرة</b></li><li><b>الهجرة / غزوة بدر / غزوة احد / غزوة الخندق / صلح الحديبية</b></li><li><b>فتح مكة / حجة الوداع / الاسراء والمعراج / بعثة النبي / وفاة النبي</b></li><li><b>امهات المؤمنين / اداب الكلام / اداب الاستئذان / اداب المسجد</b></li><li><b>اداب النوم / اداب المجلس / اداب الجار / اداب الضيافة</b></li><li><b>صلاة الوتر / صلاة الضحى / صلاة الجمعة / صلاة المسافر / صلاة المريض</b></li><li><b>الخشوع / الصدق / الامانة / الحياء / حسن الخلق / الاخلاص</b></li><li><b>التوكل / الشكر / الصبر / الاستغفار / التوبة / حقوق المسلم</b></li><li><b>الامر بالمعروف / النظافة / الرقية الشرعية / صلة الرحم / حق الجار</b></li><li><b>بر الوالدين / فضل الصدقة / فضل صلة الرحم / فضل يوم عرفة / فضل عاشوراء</b></li><li><b>فضل قيام الليل / فضل طلب العلم / فضل الابتسامة / فضل عشر ذي الحجة</b></li><li><b>اذكار الكرب / اذكار الفرج / اذكار الامتحان / اذكار المطر</b></li><li><b>اذكار الرعد / اذكار الريح / اذكار دخول السوق / اذكار لبس الثوب</b></li><li><b>اذكار الركوب / اذكار الاستخارة</b></li><li><b>دعاء الفرج / دعاء الضيق / دعاء الشفاء / دعاء الهم / دعاء التوفيق</b></li><li><b>دعاء العلم / دعاء الثبات / دعاء القلق / دعاء حسن الخلق / دعاء الصبر</b></li><li><b>معلومة دينية / ذكر / معنى الصبر</b> <span>معاني الكلمات</span></li><li><b>اذان بغداد</b> <span>مواقيت الصلاة لأي مدينة</span></li></ul><h3>الختمة</h3><ul><li><b>الختمه</b> <span>ختمة القرآن المشتركة (30 جزء)</span></li><li><b>خذ جزء 5</b> <span>تحجز جزء لك</span></li><li><b>خلصت جزء 5</b> <span>تسجّل إتمامه</span></li><li><b>استئناف</b> <span>أجزاؤك وحالة الختمة</span></li></ul></div>
 </section>
-<section id="commands">
-<h2>الأوامر</h2>
-<p>اختر زراً لعرض أوامره، واضغط على الأمر لنسخه.</p>
-<div class="tabs" id="tabs"></div>
-<div class="panel"><div id="cmds"></div><p id="msg" aria-live="polite"></p></div>
+
+<section id="articles"><h2>المقالات</h2>
+<details open><summary>كيف تحمي مجموعتك من الإزعاج والروابط؟</summary>
+<p>أغلب المشاكل في المجموعات المفتوحة تبدأ برسالة واحدة: رابط إعلاني، أو منشور موجّه من قناة مجهولة، أو عضو يكرر الرسالة نفسها حتى يضيع الحوار. الانتظار حتى يدخل مشرف ويحذف يدوياً لا يكفي، خصوصاً في ساعات الليل. لهذا يعتمد شهد على الأقفال، فكل نوع من المحتوى له قفل مستقل، وعند تفعيله يُحذف المخالف فوراً.</p>
+<p>ابدأ بأقفال الروابط والتوجيه والتكرار لأنها تغلق أكثر أبواب الإعلانات. بعدها أضف قفل اليوزرات والقنوات إذا كان الترويج منتشراً. ولا تقفل كل شيء دفعة واحدة دون حاجة، فالأعضاء يحتاجون مساحة للمشاركة بالصور والملصقات. وإذا كان هناك عضو موثوق يشارك مصادر مفيدة، يمكنك رفعه موثوقاً فيتجاوز الأقفال والحماية دون أن تعطلها عن الآخرين.</p></details>
+<details><summary>دليل الرتب: من يملك ماذا في مجموعتك؟</summary>
+<p>المجموعة الكبيرة لا يديرها شخص واحد. لكن إعطاء الإشراف الكامل لكل من يريد المساعدة مخاطرة، لأن خطأ واحداً قد يحذف أعضاء أو يغيّر الإعدادات. نظام الرتب في شهد يحل ذلك بتدرّج واضح: المالك في القمة، ثم المنشئ، ثم المدير، ثم الأدمن، ثم المميز. ترفع العضو بالرد على رسالته بأمر مثل «رفع ادمن»، وتنزله بأمر «تنزيل».</p>
+<p>ننصح أن تبقى الرتب العليا لعدد قليل جداً ممن تعرفهم جيداً، وأن يبدأ المشرف الجديد من رتبة صغيرة ثم يترقى حسب التزامه. راجع القوائم بين فترة وأخرى بأوامر «المدراء» و«الادمنيه» و«المميزين»، وأزل من انقطع نشاطه. ويمكنك كتابة «صلاحياتي» لتعرف ما يحق لك، أو «صلاحياته» بالرد على عضو لمعرفة صلاحياته.</p></details>
+<details><summary>الترحيب والقوانين: الانطباع الأول يصنع الفرق</summary>
+<p>العضو الجديد يقرر خلال دقائق هل سيشارك أم سيغادر. رسالة ترحيب دافئة تخبره باسم المكان وما يدور فيه تجعله يشعر أنه مقصود لا مجرد رقم. في شهد تكتب «تعيين الترحيب» ثم النص، وتستخدم {name} ليظهر اسم العضو و{chat} ليظهر اسم المجموعة، ويمكنك أيضاً تعيين ترحيب بصورة بالرد عليها.</p>
+<p>بعد الترحيب تأتي القوانين. اكتبها قصيرة ومحددة: ما المسموح، وما الممنوع، وماذا يحدث عند المخالفة. ثلاث أو خمس نقاط تُقرأ أفضل من صفحة طويلة يتجاهلها الجميع. احفظها بأمر «تعيين القوانين» ليصل إليها أي عضو بكتابة «القوانين». وعندما تطبّق القانون على الجميع بالطريقة نفسها، يقل الجدال ويثق الأعضاء بأن الإدارة عادلة.</p></details>
+<details><summary>كيف توقف الحسابات الوهمية قبل أن تتكلم؟</summary>
+<p>تنضم الحسابات الآلية عادة على دفعات، ثم ترسل إعلانات أو روابط مشبوهة. أفضل وقت لإيقافها هو لحظة دخولها. عند تفعيل التحقق (كابتشا) يُمنع العضو الجديد من الكتابة، ويظهر له زر عليه أن يضغطه خلال 120 ثانية ليثبت أنه إنسان. الأمر سهل على الشخص الحقيقي ويعيق كثيراً من الحسابات الآلية.</p>
+<p>ادعم التحقق بحمايتين: «طرد البوتات» لإخراج أي بوت يُضاف إلى المجموعة، و«منع الاسماء» لكتم العضو الجديد صاحب الاسم المخالف أو الفارغ. وإذا كانت مجموعتك تنام ليلاً، فالوضع الليلي يمسح رسائل الأعضاء في الساعات المحددة. كل هذه الحمايات مطفأة افتراضياً، فاختر منها ما يناسب حجم مجموعتك ونوع جمهورها.</p></details>
+<details><summary>مجموعة نشطة: الردود والألعاب والمنافسة</summary>
+<p>الحماية وحدها تمنع الضرر، لكنها لا تجلب الحياة إلى المجموعة. الأعضاء يعودون إلى المكان الذي يجدون فيه متعة وتفاعلاً. تستطيع بأمر «اضف رد» أن تجعل شهد يجيب تلقائياً على كلمات معينة، مثل السلام أو سؤال يتكرر كثيراً، فيوفر عليك الإجابة كل مرة.</p>
+<p>وللتسلية توجد ألعاب متنوعة: أعلام الدول، والعواصم، والرياضيات، والحروف المبعثرة، وأكمل المثل، وإكس أو مع صديق. أما البنك الافتراضي فيمنح كل عضو راتباً ومكافآت يومية، وتظهر قوائم الأوائل لتشعل المنافسة. حدّد وقتاً أسبوعياً لمسابقة جماعية، وإن طغت الألعاب على الحوار الأساسي فاقفلها مؤقتاً بأمر «قفل الالعاب» ثم افتحها لاحقاً.</p></details>
+<details><summary>الختمة الجماعية: اجعل للمجموعة أثراً طيباً</summary>
+<p>كثير من المجموعات العائلية ومجموعات الأصدقاء تحب أن تجتمع على عمل نافع، وخاصة في المواسم المباركة. تنظيم ختمة قرآن يدوياً متعب: من أخذ أي جزء؟ ومن أنهى؟ وماذا بقي؟ شهد يتولى ذلك. اكتب «الختمه» لعرض الأجزاء الثلاثين، ثم «خذ جزء 5» لتحجز الجزء الذي تريده، و«خلصت جزء 5» بعد قراءته.</p>
+<p>وبأمر «استئناف» يرى كل عضو أجزاءه وحالة الختمة، فلا تتكرر الأجزاء ولا يُنسى شيء. وفي القسم الديني أيضاً أذكار وأدعية لمناسبات كثيرة، وقصص الأنبياء، ونبذ عن الصحابة، ومواقيت الصلاة بكتابة «اذان» ثم اسم المدينة. تذكير لطيف بين حين وآخر يشجع الأعضاء على المشاركة دون إلزام أحد.</p></details>
 </section>
-<section id="faq">
-<h2>الأسئلة الشائعة</h2>
-<details><summary>كيف أفعّل البوت؟</summary><p>أضف @O5O_Bot إلى مجموعتك وارفعه مشرفاً، ثم أرسل «الاوامر».</p></details>
-<details><summary>لماذا لا يحذف أو يحظر؟</summary><p>تأكد أنه مشرف ولديه صلاحية حذف الرسائل وحظر الأعضاء.</p></details>
-<details><summary>كيف أقفل الروابط؟</summary><p>أرسل «قفل الروابط»، ولفتحها «فتح الروابط».</p></details>
-<details><summary>كيف أوقف لعبة؟</summary><p>اكتب «الغاء» أثناء اللعبة.</p></details>
-<details><summary>هل أموال البنك حقيقية؟</summary><p>البنك لعبة ترفيهية داخل المجموعات.</p></details>
+
+<section id="faq"><h2>أسئلة شائعة</h2>
+<details><summary>كيف أضيف شهد إلى مجموعتي؟</summary><p>اضغط زر الإضافة أعلى الصفحة، أو افتح @O5O_Bot وأضفه من إعدادات مجموعتك، ثم ارفعه مشرفاً.</p></details>
+<details><summary>ما الصلاحيات التي يحتاجها؟</summary><p>حذف الرسائل، وتقييد الأعضاء وحظرهم، وتثبيت الرسائل. ولأمرَي الرابط و«رفع مشرف» أضف صلاحية الدعوة وإضافة المشرفين.</p></details>
+<details><summary>لماذا لا يحذف البوت الرسائل؟</summary><p>تأكد أنه مشرف ولديه صلاحية الحذف، وأن القفل المطلوب مفعّل، وأن المرسل ليس من الموثوقين.</p></details>
+<details><summary>كيف أقفل الروابط وأفتحها؟</summary><p>اكتب «قفل الروابط» للقفل و«فتح الروابط» للفتح، أو استخدم أزرار الأقفال.</p></details>
+<details><summary>ما الفرق بين الكتم والطرد والحظر؟</summary><p>الكتم يمنع العضو من الكتابة ويبقى في المجموعة، والطرد يخرجه ويمكنه العودة، والحظر يمنعه من العودة حتى تلغي الحظر.</p></details>
+<details><summary>هل أستطيع الكتم لمدة محددة؟</summary><p>نعم، مثل «كتم 10» أو «كتم ساعة» أو «كتم يوم» بالرد على العضو.</p></details>
+<details><summary>هل تعمل كل الحمايات تلقائياً؟</summary><p>لا، الحمايات الإضافية مثل منع التوجيه والوضع الليلي مطفأة افتراضياً وتشغّلها بنفسك.</p></details>
+<details><summary>كيف أتابع التحديثات أو أتواصل مع المطور؟</summary><p>التحديثات في @BotShahd، والمطور @HDDLD.</p></details>
 </section>
+
+<section id="links"><h2>الروابط المهمة</h2><div class="grid">
+<div class="feat"><h3>البوت</h3><a href="https://t.me/O5O_Bot" target="_blank" rel="noopener" dir="ltr">@O5O_Bot</a></div>
+<div class="feat"><h3>قناة التحديثات</h3><a href="https://t.me/BotShahd" target="_blank" rel="noopener" dir="ltr">@BotShahd</a></div>
+<div class="feat"><h3>المطور</h3><a href="https://t.me/HDDLD" target="_blank" rel="noopener" dir="ltr">@HDDLD</a></div>
+</div></section>
+</div>
 </main>
-<footer id="links">
-<h2>الروابط</h2>
-<ul><li>البوت: <a dir="ltr" href="https://t.me/O5O_Bot" target="_blank" rel="noopener">@O5O_Bot</a></li><li>قناة التحديثات: <a dir="ltr" href="https://t.me/BotShahd" target="_blank" rel="noopener">@BotShahd</a></li><li>المطور: <a dir="ltr" href="https://t.me/KLHKP" target="_blank" rel="noopener">@KLHKP</a></li></ul>
-</footer>
+<footer>بوت شهد لحماية مجموعات تيليجرام</footer>
+
+<script>
+const comb=document.getElementById('comb'),say=document.getElementById('say');
+[['الروابط','الصور','السب','التكرار'],['التوجيه','الملصقات','البوتات'],['الفيديو','القنوات','المواقع','الفويسات']].forEach(r=>{
+  const d=document.createElement('div');d.className='row';
+  r.forEach(n=>{const b=document.createElement('button');b.className='hex';b.textContent=n;b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+      say.textContent=on?`قفل ${n}: يحذف شهد هذا النوع فوراً.`:`فتح ${n}: صار مسموحاً للأعضاء.`};
+    d.appendChild(b)});
+  comb.appendChild(d)});
+const tabs=[...document.querySelectorAll('.tabs button')],panels=[...document.querySelectorAll('.panel')];
+tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));panels.forEach((x,j)=>x.hidden=i!==j)});
+</script>
+</body>
+</html>
